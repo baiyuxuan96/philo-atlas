@@ -1,0 +1,13 @@
+{
+  "name": "philo-atlas",
+  "version": "0.1.0",
+  "description": "Atlas of World Philosophy — an interactive geographical and chronological atlas of philosophical and religious thought (antiquity to 1900).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "check-links": "node scripts/check-links.mjs"
+  }
+}
