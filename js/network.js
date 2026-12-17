@@ -32,9 +32,11 @@ export function renderNetwork(body, tools, app) {
   const ids = new Set(rels.flatMap((r) => [r.a, r.b]));
   const fams = DB.core.families.map((f) => f.id).filter((f) => [...ids].some((id) => DB.byId.get(id).fam === f));
 
-  body.innerHTML = '<svg id="net-svg"></svg><div class="net-legend small muted">x: lifetime (mid-point) · rows: tradition family · arrows point from teacher/influence/critic to the other · click a line for its evidence</div>';
+  tools.insertAdjacentHTML('beforeend', '<div class="net-legend small muted">x: lifetime (mid-point) — scroll sideways through time · rows: tradition family · arrows run from teacher / influence / critic to the other · click a line for its evidence · ctrl + wheel or pinch to zoom; names of less-connected thinkers appear on hover or when zoomed in</div>');
+  body.innerHTML = '<svg id="net-svg"></svg>';
   const svg = d3.select('#net-svg');
-  const W = body.clientWidth, H = Math.max(420, body.clientHeight - 30);
+  // The canvas grows with the network so that hundreds of thinkers stay legible; the overlay body scrolls.
+  const W = Math.max(body.clientWidth, Math.round(ids.size * 5.5)), H = Math.max(420, body.clientHeight - 8, fams.length * 62 + 60);
   svg.attr('viewBox', [0, 0, W, H]).attr('width', W).attr('height', H);
   const xs = d3.scaleLinear().domain([-650, 0, 1000, 1500, 1750, 1900]).range([0.04, 0.2, 0.42, 0.62, 0.8, 0.97].map((f) => f * W));
   const band = d3.scalePoint().domain(fams).range([50, H - 30]).padding(0.5);
@@ -46,7 +48,8 @@ export function renderNetwork(body, tools, app) {
   for (const l of links) { deg.set(l.r.a, (deg.get(l.r.a) || 0) + 1); deg.set(l.r.b, (deg.get(l.r.b) || 0) + 1); }
 
   const g = svg.append('g');
-  svg.call(d3.zoom().scaleExtent([0.5, 6]).on('zoom', (e) => g.attr('transform', e.transform)));
+  svg.call(d3.zoom().scaleExtent([0.5, 6]).filter((e) => (e.type === 'wheel' ? e.ctrlKey : !e.button))
+    .on('zoom', (e) => { g.attr('transform', e.transform); svg.classed('zoomed', e.transform.k >= 1.6); }));
   // axis & bands
   const ax = g.append('g').attr('class', 'net-axis');
   for (const y of [-600, -400, -200, 1, 200, 400, 600, 800, 1000, 1200, 1400, 1500, 1600, 1700, 1800, 1900]) {
@@ -54,7 +57,7 @@ export function renderNetwork(body, tools, app) {
     ax.append('text').attr('x', xs(y)).attr('y', 16).attr('text-anchor', 'middle').text(fmtYearShort(y === 1 ? 1 : y));
   }
   for (const f of fams) {
-    ax.append('text').attr('x', 6).attr('y', band(f) - 12).attr('class', 'band-label').attr('fill', familyColor(f)).text(DB.families.get(f).label);
+    for (let x = 6; x < W - 200; x += 900) ax.append('text').attr('x', x).attr('y', band(f) - 12).attr('class', 'band-label').attr('fill', familyColor(f)).text(DB.families.get(f).label);
   }
   const defs = svg.append('defs');
   for (const k of types) {
@@ -77,7 +80,10 @@ export function renderNetwork(body, tools, app) {
     })
     .on('mouseleave', () => { node.classed('dim', false); link.classed('dim', false); });
   node.append('circle').attr('r', (d) => 4 + Math.sqrt(deg.get(d.id) || 1) * 1.6).attr('fill', (d) => familyColor(d.t.fam)).attr('stroke', (d) => (d.id === app.state.selected ? '#000' : '#fff')).attr('stroke-width', (d) => (d.id === app.state.selected ? 2.5 : 1.2));
-  node.append('text').attr('dy', -9).attr('text-anchor', 'middle').text((d) => d.t.short);
+  node.append('text').attr('dy', -9).attr('text-anchor', 'middle').attr('class', (d) => ((deg.get(d.id) || 0) >= 3 || d.id === app.state.selected ? null : 'minor')).text((d) => d.t.short);
+  // Start the scroll at the selected thinker, or else at the year on the timeline.
+  const focusX = app.state.selected && byId.get(app.state.selected) ? byId.get(app.state.selected).tx : xs(app.state.year);
+  body.scrollLeft = Math.max(0, focusX - body.clientWidth / 2);
 
   sim?.stop();
   sim = d3.forceSimulation(nodes)

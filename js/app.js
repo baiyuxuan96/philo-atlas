@@ -203,6 +203,9 @@ function stopPlay() {
 // ---------------- overlays ----------------
 function openView(v) {
   state.view = v;
+  // An open profile would sit above the overlay and hide it: put it away (the selection is kept,
+  // so the network still highlights the thinker; clicking a node reopens the profile above the view).
+  if (state.panel) { hidePanel(); state.panel = null; }
   const ov = $('#overlay');
   ov.hidden = false;
   document.body.classList.add('overlay-open');
@@ -242,7 +245,7 @@ function aboutHtml() {
       <p>Inclusion follows the substance of a person’s contribution to philosophy or philosophical-religious thought, not their title. The atlas is restricted to people <b>born in or before ${DB.core.meta.cutoff}</b>; the map stops in ${DB.core.meta.cutoff}, though profiles record later lives.</p>
       <h4>By tradition family</h4>${bars(byFam, (k) => DB.families.get(k).label, (k) => familyColor(k))}
       <h4>By region of birth</h4>${bars(byReg, (k) => DB.regions.get(k)?.label || 'Unknown / undocumented', () => 'var(--ink)')}
-      <p class="small muted">Europe is still over-represented relative to the aims of the project, and South Asia, Africa and the Americas under-represented. Expanding these is the first priority of database work.</p>
+      <p class="small muted">Sub-Saharan Africa, the pre-Columbian Americas, Southeast and Central Asia, and women thinkers remain under-represented; expanding them is the next priority of database work. Many early thinkers have no known birthplace (“unknown”) and appear on the map only from their first documented episode.</p>
     </section>
     <section>
       <h3>How locations are derived</h3>

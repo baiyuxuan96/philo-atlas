@@ -8,11 +8,11 @@ let maps = [];
 
 const FAMILY_GROUPS = [
   { id: 'g-greek-christian', label: 'Greek, Roman & Christian', fams: ['greek', 'christian'] },
-  { id: 'g-islamic', label: 'Islamic', fams: ['islamic', 'persian'] },
+  { id: 'g-islamic', label: 'Islamic & Iranian', fams: ['islamic', 'persian'] },
   { id: 'g-jewish', label: 'Jewish', fams: ['jewish'] },
-  { id: 'g-indic', label: 'Hindu, Jain & Indian Buddhist', fams: ['hindu', 'jain'], buddhistRegion: 'south-asia' },
-  { id: 'g-east', label: 'Chinese, Korean & Japanese', fams: ['confucian', 'daoist', 'chinese', 'shinto'], buddhistRegion: 'east-asia' },
-  { id: 'g-modern', label: 'Modern secular', fams: ['modern'] },
+  { id: 'g-indic', label: 'Hindu, Jain, Sikh & Indian Buddhist', fams: ['hindu', 'jain', 'sikh', 'shramana'], buddhistRegion: 'south-asia' },
+  { id: 'g-east', label: 'East & Southeast Asian', fams: ['confucian', 'daoist', 'chinese', 'shinto'], buddhistRegion: 'east-asia' },
+  { id: 'g-modern', label: 'Modern secular & indigenous', fams: ['modern', 'indigenous'] },
 ];
 
 export function renderCompare(body, tools, app) {
@@ -30,7 +30,7 @@ function groups(by) {
   if (by === 'region') return DB.core.regions.map((r) => ({ id: r.id, label: r.label, bounds: r.bounds, test: (t, loc) => loc.place.r === r.id }));
   return FAMILY_GROUPS.map((g) => ({
     id: g.id, label: g.label, bounds: null,
-    test: (t, loc) => g.fams.includes(t.fam) || (t.fam === 'buddhist' && g.buddhistRegion && loc.place.r === g.buddhistRegion) || (t.fam === 'buddhist' && g.id === 'g-east' && loc.place.r === 'central-asia'),
+    test: (t, loc) => g.fams.includes(t.fam) || (t.fam === 'buddhist' && g.buddhistRegion && loc.place.r === g.buddhistRegion) || (t.fam === 'buddhist' && g.id === 'g-east' && (loc.place.r === 'central-asia' || loc.place.r === 'southeast-asia')),
   }));
 }
 

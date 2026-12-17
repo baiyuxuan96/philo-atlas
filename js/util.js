@@ -33,7 +33,10 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 export const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
-export const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯʼʾʿ’ʿʾ']/g, '').toLowerCase();
+// Search key: strips diacritics and collapses common romanisation variants (sh/ś, ch/c, kh/k, aspirated consonants,
+// doubled vowels), so "Atisha", "Atiśa" and "Atisa" all match. Applied to both the query and the index.
+export const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f\u02bc\u02be\u02bf\u2019']/g, '').toLowerCase()
+  .replace(/([sckgtdbpjz])h/g, '$1').replace(/([aeiou])\1/g, '$1');
 
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 

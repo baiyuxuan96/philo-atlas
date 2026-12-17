@@ -23,8 +23,13 @@ const CUTOFF = 1900;
 
 const imp = (p) => import(pathToFileURL(p).href);
 const tax = await imp(join(SRC, 'taxonomy.mjs'));
-const placeRows = (await imp(join(SRC, 'places.mjs'))).default;
-const relationRows = (await imp(join(SRC, 'relations.mjs'))).default;
+// Gazetteer: places.mjs plus any additional places-*.mjs files (one per world region).
+const placeFiles = (await readdir(SRC)).filter((f) => /^places(-[a-z0-9-]+)?\.mjs$/.test(f)).sort();
+const placeRows = [];
+for (const f of placeFiles) placeRows.push(...(await imp(join(SRC, f))).default);
+// Relations: relations.mjs plus any relations-*.mjs files.
+const relationRows = [];
+for (const f of (await readdir(SRC)).filter((f) => /^relations(-[a-z0-9-]+)?\.mjs$/.test(f)).sort()) relationRows.push(...(await imp(join(SRC, f))).default);
 
 const thinkerFiles = (await readdir(join(SRC, 'thinkers'))).filter((f) => f.endsWith('.mjs')).sort();
 const thinkers = [];

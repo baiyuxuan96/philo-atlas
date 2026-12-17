@@ -28,9 +28,9 @@ No dependencies to install: the app is static HTML + ES modules. Leaflet, Leafle
 | File | Contents |
 |---|---|
 | `taxonomy.mjs` | families (colours), traditions/schools, areas, regions, episode categories, certainty levels, relation types, periods, timeline moments |
-| `places.mjs` | gazetteer: historical name, modern equivalent, coordinates, region, `names` by period, `ctx` polities by period, `about`, `inst` institutions, `approx` flag |
+| `places.mjs`, `places-*.mjs` | gazetteer (split by world region): historical name, modern equivalent, coordinates, region, `names` by period, `ctx` polities by period, `about`, `inst` institutions, `approx` flag |
 | `thinkers/*.mjs` | profiles, grouped by world region |
-| `relations.mjs` | `[from, to, type, certainty, year, place, description]` |
+| `relations.mjs`, `relations-*.mjs` | `[from, to, type, certainty, year, place, description]` |
 
 A thinker has **stays**, which are periods in a place: `[start, end, placeId, category, certainty, description]`. It also has **events**, which are points in time such as publications and encounters. A thinker has no single “home”. For any year the app picks the most specific stay that covers it. The build step splits light data the map needs (`core.json`) from detail that is loaded on demand (`profiles/<id>.json`). It also validates every reference and enforces the **born ≤ 1900** rule, then prints a coverage report by tradition, birth region and century.
 
@@ -38,7 +38,7 @@ Years: negative numbers are BCE. There is no year 0.
 
 ## Status and known limits
 
-- **148 thinkers, 680 located episodes, 370 places, 120 relations.** This is a curated first edition, not yet the “progressively comprehensive” database the project aims at. Some years have only a handful of thinkers on the map.
-- **Imbalance:** about 45% of thinkers were born in Europe. South Asia, Africa, the Americas, Persianate and Ottoman thought, Tibet, Southeast Asia and women thinkers all need expansion first.
+- **610 thinkers, 1,909 located episodes, 841 places, 434 relations.** The second edition added some 460 thinkers, mostly pre-modern and outside Europe: Vedic, Śramaṇa, darśana, Jain, Buddhist, Kashmir Śaiva, bhakti and Sikh thinkers; Tibetan masters; the Hundred Schools, Wei–Jin, Chinese Buddhism and Daoism, Song–Ming and Qing thought; Korea, Japan and Vietnam; early Islamic law and theology, Sufism, Ismāʿīlī, post-classical Iranian and Ottoman thought; the Malay world; Syriac, Armenian, Georgian and Byzantine thinkers; rabbinic, kabbalist and Hasidic Judaism; the Sahel and Sokoto; the Black Atlantic; Nahua, Andean and colonial American thought.
+- **Still thin:** sub-Saharan Africa (oral traditions are hard to place on a map of individuals), the Americas before 1500, Southeast Asia, Central Asia, and women thinkers. About 90 early thinkers have no known birthplace and appear only from their first documented episode.
 - **Sources:** every profile links to encyclopedia entries (SEP, IEP, Wikipedia and its cited scholarship), and all links are checked by `npm run check-links`. Individual episodes do not yet carry their own citations. Entries were compiled as a draft and should be checked against the scholarly literature.
 - Coordinates for regions or disputed sites are flagged `approx` and are not precise locations.

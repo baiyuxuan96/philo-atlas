@@ -451,8 +451,8 @@ export default [
   P('ehu', 'Goose Lake Temple', 'Yanshan, Jiangxi, China', 28.30, 117.75, 'east-asia', { ctx: 'Southern Song' }),
   P('yuyao', 'Yuyao', 'Yuyao, Zhejiang, China', 30.04, 121.15, 'east-asia', { ctx: 'Ming dynasty' }),
   P('beijing', 'Beijing', 'Beijing, China', 39.904, 116.407, 'east-asia', {
-    names: [[1267, 1368, 'Dadu (Khanbaliq)'], [1368, 1403, 'Beiping'], [1403, null, 'Beijing']],
-    ctx: [[1271, 1368, 'Yuan dynasty (capital)'], [1421, 1644, 'Ming dynasty (capital)'], [1644, 1912, 'Qing dynasty (capital)']],
+    names: [[null, 1153, 'Yanjing'], [1153, 1215, 'Zhongdu (Jin capital)'], [1215, 1267, 'Yanjing'], [1267, 1368, 'Dadu (Khanbaliq)'], [1368, 1403, 'Beiping'], [1403, null, 'Beijing']],
+    ctx: [[1153, 1215, 'Jin dynasty (capital)'], [1215, 1271, 'Mongol Empire'], [1271, 1368, 'Yuan dynasty (capital)'], [1421, 1644, 'Ming dynasty (capital)'], [1644, 1912, 'Qing dynasty (capital)']],
     about: 'Ming and Qing capital: examination halls, the Hanlin Academy, the Jesuit mission and the Siku Quanshu project.',
     inst: [['Guozijian (Imperial Academy)', 1306, 1905], ['Hanlin Academy', 1421, 1911]],
   }),
