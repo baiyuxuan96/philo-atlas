@@ -236,5 +236,5 @@ export function highlightPlace(pid, fly = true) {
 }
 
 export function flyToRegion(bounds) { map.flyToBounds(bounds, { duration: 0.8 }); }
-export function invalidate() { map.invalidateSize(); }
+export function invalidate() { map?.invalidateSize(); }
 export const getMap = () => map;

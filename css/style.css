@@ -11,6 +11,8 @@
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --tl-h: 132px;
+  --top-h: 72px;
+  --gap: 12px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); }
@@ -79,7 +81,11 @@ code { background: var(--paper-2); padding: 1px 4px; border-radius: 3px; font-si
 
 /* ---------- layer card ---------- */
 .card { background: rgba(250, 246, 238, 0.95); backdrop-filter: blur(6px); border-radius: 12px; box-shadow: var(--shadow); }
-#layers { position: absolute; left: 12px; top: 84px; width: 250px; padding: 12px 14px; z-index: 900; font-size: 12.5px; max-height: calc(100vh - var(--tl-h) - 100px); overflow: auto; }
+#layers { position: absolute; left: var(--gap); top: var(--top-h); width: 250px; padding: 12px 14px; z-index: 900; font-size: 12.5px; max-height: calc(100dvh - var(--tl-h) - var(--top-h) - var(--gap)); overflow: auto; }
+.layers-toggle { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; border: 0; background: none; padding: 0; text-align: left; }
+.layers-toggle .chev { font-size: 11px; color: var(--muted); white-space: nowrap; }
+#layers.collapsed .layers-body { display: none; }
+#layers.collapsed .year-meta { margin-bottom: 0; }
 .year-big { font: 700 40px/1 var(--serif); color: var(--accent); }
 .year-meta { font-size: 12px; color: var(--ink-2); margin: 3px 0 10px; }
 #layers label { display: flex; gap: 7px; align-items: flex-start; margin: 4px 0; cursor: pointer; }
@@ -96,8 +102,8 @@ code { background: var(--paper-2); padding: 1px 4px; border-radius: 3px; font-si
 .pm-demo.mc-x { background: transparent; border: 1.5px dotted #6d4c9f; box-shadow: none; }
 
 /* ---------- side panel ---------- */
-.panel { position: absolute; top: 72px; right: 12px; bottom: calc(var(--tl-h) + 10px); width: min(470px, calc(100vw - 24px)); background: #fbf8f1; border-radius: 12px; box-shadow: var(--shadow); z-index: 1200; overflow: auto; padding: 18px 20px 28px; }
-.panel.card { bottom: auto; max-height: calc(100vh - var(--tl-h) - 90px); }
+.panel { position: absolute; top: var(--top-h); right: var(--gap); bottom: calc(var(--tl-h) + var(--gap)); width: min(470px, calc(100vw - 2 * var(--gap))); background: #fbf8f1; border-radius: 12px; box-shadow: var(--shadow); z-index: 1200; overflow: auto; padding: 18px 20px 28px; }
+.panel.card { bottom: auto; max-height: calc(100dvh - var(--tl-h) - var(--top-h) - var(--gap)); }
 .close { position: sticky; float: right; top: 0; margin: -8px -10px 0 0; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--muted); z-index: 2; }
 .close:hover { color: var(--ink); }
 .ph { border-left: 4px solid var(--c, var(--ink)); padding-left: 12px; margin-bottom: 10px; }
@@ -173,10 +179,11 @@ code { background: var(--paper-2); padding: 1px 4px; border-radius: 3px; font-si
 .pchart rect:hover { opacity: 0.9; fill: var(--accent); }
 
 /* ---------- overlay ---------- */
-.overlay { position: absolute; top: 72px; left: 12px; right: 12px; bottom: calc(var(--tl-h) + 10px); background: #fbf8f1; border-radius: 12px; box-shadow: var(--shadow); z-index: 1100; display: flex; flex-direction: column; overflow: hidden; }
+.overlay { position: absolute; top: var(--top-h); left: var(--gap); right: var(--gap); bottom: calc(var(--tl-h) + var(--gap)); background: #fbf8f1; border-radius: 12px; box-shadow: var(--shadow); z-index: 1100; display: flex; flex-direction: column; overflow: hidden; }
 .overlay-head { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .overlay-head h2 { margin: 0; font: 700 24px var(--serif); }
-.overlay-head .close { position: static; margin: 0 0 0 auto; float: none; }
+.overlay-head { position: relative; padding-right: 44px !important; }
+.overlay-head .close { position: absolute; right: 12px; top: 10px; margin: 0; float: none; }
 #overlay-body { flex: 1; overflow: auto; position: relative; }
 .net-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12.5px; }
 .lt { display: inline-flex; gap: 5px; align-items: center; }
@@ -215,7 +222,7 @@ code { background: var(--paper-2); padding: 1px 4px; border-radius: 3px; font-si
 .bn { text-align: right; color: var(--muted); }
 
 /* ---------- timeline ---------- */
-#timeline { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tl-h); background: linear-gradient(#f6f1e6, #efe7d6); border-top: 1px solid var(--line); padding: 8px 12px 6px; z-index: 1000; }
+#timeline { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#f6f1e6, #efe7d6); border-top: 1px solid var(--line); padding: 8px 12px 6px; z-index: 1000; }
 .tl-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 12.5px; }
 .tl-controls .tb { padding: 4px 10px; }
 .tb.icon { min-width: 34px; }
@@ -230,19 +237,44 @@ code { background: var(--paper-2); padding: 1px 4px; border-radius: 3px; font-si
 
 .fatal { position: fixed; inset: 40% 20% auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: var(--shadow); z-index: 9999; }
 
-/* ---------- responsive ---------- */
+/* ---------- responsive ----------
+   --top-h and --tl-h are measured from the real header and timeline (js/app.js), so panels never
+   overlap them however the controls wrap. */
+html, body { height: 100dvh; }
+@media (max-width: 1100px) {
+  /* the layer card yields to an open panel or overlay */
+  body.panel-open #layers, body.overlay-open #layers { display: none; }
+}
 @media (max-width: 900px) {
-  :root { --tl-h: 150px; }
-  #topbar { flex-wrap: wrap; gap: 8px; }
+  :root { --gap: 8px; }
+  #topbar { top: 8px; left: 8px; right: 8px; flex-wrap: wrap; gap: 6px; }
+  .brand { padding: 5px 10px; }
+  .brand h1 { font-size: 19px; }
   .brand .sub, .tl-hint { display: none; }
-  .search-wrap { flex: 1 1 200px; }
-  .views { margin-left: 0; overflow-x: auto; }
-  #layers { top: auto; bottom: calc(var(--tl-h) + 10px); width: 210px; max-height: 40vh; }
+  .search-wrap { flex: 1 1 220px; }
+  #search { padding: 8px 12px; }
+  .views { margin-left: 0; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
+  .views .tb { white-space: nowrap; padding: 6px 10px; }
+  #layers { width: 220px; }
   .year-big { font-size: 30px; }
-  .panel, .overlay { top: 120px; }
+  .panel { width: auto; left: var(--gap); }
+  .panel { padding: 14px 16px 24px; }
+  .ph h2 { font-size: 24px; }
+  .overlay-head { padding: 8px 12px; gap: 8px; }
+  .overlay-head h2 { font-size: 20px; }
+  .tl-controls { gap: 6px; }
+  .sel select { max-width: 150px; }
+  .cmp-grid { padding: 10px; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .about { padding: 12px; gap: 12px; }
+  .bar { grid-template-columns: 120px 1fr 26px; }
 }
 @media (max-width: 600px) {
-  #layers { display: none; }
-  .panel { left: 8px; right: 8px; width: auto; }
-  .brand h1 { font-size: 19px; }
+  .brand { display: none; }
+  #layers { width: auto; right: var(--gap); max-height: 45dvh; }
+  .year-big { font-size: 24px; }
+  .life-tl li { grid-template-columns: 70px 1fr; }
+  .tl-controls .sel { font-size: 0; gap: 0; }
+  .tl-controls .sel select { font-size: 12px; max-width: 108px; }
+  .year-input { width: 80px; }
+  .leaflet-control-scale { display: none; }
 }

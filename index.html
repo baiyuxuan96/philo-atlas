@@ -34,8 +34,11 @@
   </header>
 
   <aside id="layers" class="card">
-    <div class="year-big" id="year-big">—</div>
+    <button class="layers-toggle" id="layers-toggle" aria-expanded="true" aria-controls="layers-body">
+      <span class="year-big" id="year-big">—</span><span class="chev" id="layers-chev">Layers ▴</span>
+    </button>
     <div class="year-meta" id="year-meta"></div>
+    <div class="layers-body" id="layers-body">
     <label><input type="checkbox" id="lyr-markers" checked> Thinkers</label>
     <label><input type="checkbox" id="lyr-undocumented" checked> Undocumented years (last known place)</label>
     <label><input type="checkbox" id="lyr-density"> Intellectual centres (±25 yrs)</label>
@@ -54,6 +57,7 @@
         <div><span class="pm-demo mc-x"></span> No record this year</div>
       </div>
     </details>
+    </div>
   </aside>
 
   <section id="panel" class="panel" hidden aria-live="polite">
@@ -76,10 +80,10 @@
       <button id="tl-play" class="tb icon play" title="Play / pause (space)">▶</button>
       <button id="tl-fwd" class="tb icon" title="Step forward (→)">⏭</button>
       <input id="tl-year" class="year-input" aria-label="Year" title="Type a year, e.g. 1200 or 350 BCE">
-      <label class="sel">Step
+      <label class="sel" title="Step">Step
         <select id="tl-step"><option value="1">1 year</option><option value="10" selected>decade</option><option value="100">century</option></select>
       </label>
-      <label class="sel">Speed
+      <label class="sel" title="Speed">Speed
         <select id="tl-speed"><option value="1">slow</option><option value="3" selected>normal</option><option value="8">fast</option><option value="20">very fast</option></select>
       </label>
       <label class="sel">Jump to

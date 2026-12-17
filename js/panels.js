@@ -18,10 +18,11 @@ export function showPanel(html, cls = '') {
   $('#panel-body').innerHTML = html;
   panel.className = `panel ${cls}`;
   panel.hidden = false;
+  document.body.classList.add('panel-open');
   panel.scrollTop = 0;
   wire($('#panel-body'));
 }
-export function hidePanel() { $('#panel').hidden = true; }
+export function hidePanel() { $('#panel').hidden = true; document.body.classList.remove('panel-open'); }
 
 /** Delegate links/chips inside any container. */
 export function wire(root) {

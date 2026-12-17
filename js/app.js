@@ -146,6 +146,7 @@ function openFilters() {
 }
 function closePanel() {
   hidePanel(); state.panel = null; state.selected = null; state.place = null;
+  state.trajectory = null; state.journey = null; renderTrajectory(null);
   setLifeBand(null); setMarks([]);
   render(); syncHash();
 }
@@ -204,6 +205,7 @@ function openView(v) {
   state.view = v;
   const ov = $('#overlay');
   ov.hidden = false;
+  document.body.classList.add('overlay-open');
   ov.dataset.view = v;
   document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
   const body = $('#overlay-body'), tools = $('#overlay-tools');
@@ -217,6 +219,7 @@ function closeView() {
   if (state.view === 'compare') destroyCompare();
   state.view = null;
   $('#overlay').hidden = true;
+  document.body.classList.remove('overlay-open');
   document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on'));
   invalidate();
   syncHash();
@@ -338,6 +341,37 @@ function readHash() {
   return h;
 }
 
+// ---------------- layout ----------------
+// Panels are positioned from the measured header and timeline, so wrapping controls never overlap them.
+function initLayout() {
+  const root = document.documentElement.style;
+  const top = $('#topbar'), tl = $('#timeline');
+  const measure = () => {
+    const gap = innerWidth <= 900 ? 8 : 12;
+    root.setProperty('--top-h', `${Math.ceil(top.getBoundingClientRect().bottom) + gap}px`);
+    root.setProperty('--tl-h', `${Math.ceil(tl.getBoundingClientRect().height)}px`);
+    invalidate();
+  };
+  const ro = new ResizeObserver(measure);
+  ro.observe(top); ro.observe(tl);
+  window.addEventListener('resize', measure);
+  measure();
+  // layer card: open on wide screens, collapsed on narrow ones; remembers the user's choice
+  const card = $('#layers'), btn = $('#layers-toggle');
+  const setOpen = (open) => {
+    card.classList.toggle('collapsed', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    $('#layers-chev').textContent = open ? 'Layers ▴' : 'Layers ▾';
+  };
+  const saved = sessionStorage.getItem('atlas-layers-open');
+  setOpen(saved != null ? saved === '1' : innerWidth > 1100);
+  btn.addEventListener('click', () => {
+    const open = card.classList.contains('collapsed');
+    setOpen(open);
+    sessionStorage.setItem('atlas-layers-open', open ? '1' : '0');
+  });
+}
+
 // ---------------- boot ----------------
 async function boot() {
   try { await loadCore(); } catch (e) {
@@ -350,6 +384,7 @@ async function boot() {
     onRelation: (r) => app.showRelation(r),
     onTrajectoryStop: (id, g) => { setYear(Math.max(g.s, DB.byId.get(id).b)); highlightPlace(g.p, false); },
   });
+  initLayout();
   const h = readHash();
   initTimeline($('#tl-canvas'), setYear);
   setHistogram((t) => thinkerPasses(t));
